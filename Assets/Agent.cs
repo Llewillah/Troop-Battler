@@ -13,6 +13,8 @@ public class Agent : MonoBehaviour
         {
             
         }
+
+        transform.position = finalTarget;
     }
 
     public void SetLeader() 

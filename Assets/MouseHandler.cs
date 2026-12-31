@@ -33,7 +33,7 @@ public class MouseHandler : MonoBehaviour
 
         foreach (Collider2D col in selectUnits)
         {
-            UnitController controller = col.GetComponent<Unit>().GetMainUnit();
+            UnitController controller = col.GetComponent<Unit>().mainUnit;
             if (!selectedUnits.Contains(controller))
             {
                 selectedUnits.Add(controller);
@@ -58,6 +58,7 @@ public class MouseHandler : MonoBehaviour
 
         for (int i = 0; i < selectedUnits.Count; i++)
         {
+            Debug.Log("tell unit");
             selectedUnits[i].SetTarget(startPos + increase * i, startPos + increase * (i + 1));
         }
     }

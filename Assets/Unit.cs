@@ -2,9 +2,16 @@ using UnityEngine;
 
 public class Unit : MonoBehaviour
 {
-    UnitController mainUnit;
-    public UnitController GetMainUnit() 
+    Agent unitAgent;
+    public UnitController mainUnit { get; set; }
+
+    private void Start()
     {
-        return mainUnit;
+        unitAgent = GetComponent<Agent>();
+    }
+
+    public void SetTarget(Vector2 target, float angle) 
+    {
+        unitAgent.SetFinalTarget(target);
     }
 }
