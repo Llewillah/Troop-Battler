@@ -14,4 +14,9 @@ public class Unit : MonoBehaviour
     {
         unitAgent.SetFinalTarget(target);
     }
+
+    public void SetLeader(bool leader) 
+    { 
+        unitAgent.SetLeader(leader);
+    }
 }

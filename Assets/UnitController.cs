@@ -12,6 +12,7 @@ public class UnitController : MonoBehaviour
 
     void GetTargetPos(Vector2 targetPos, float angle, int length)
     {
+        int TESTINTDELETETHIS = 0;
         float magnitude = soldierSpacing + soldierSize;
         int row = 0;
         float radAngle = Mathf.Deg2Rad * angle;
@@ -35,6 +36,12 @@ public class UnitController : MonoBehaviour
 
             Vector2 target = new Vector2(curStep.x + targetPos.x, curStep.y + targetPos.y);
 
+            if (TESTINTDELETETHIS == 0) 
+            {
+                u.SetLeader(true);
+                TESTINTDELETETHIS++;
+            }
+
             u.SetTarget(curStep + targetPos, angle + 90);
             curStep += increase;
         }
@@ -49,5 +56,13 @@ public class UnitController : MonoBehaviour
 
         Debug.DrawLine(mouseStart, mouseEnd, Color.red, 10);
         GetTargetPos(mid, a, Mathf.RoundToInt(distance / (soldierSize + soldierSpacing)));
+    }
+
+    void ResetUnit() 
+    {
+        foreach (Unit u in unitList)
+        {
+            u.SetLeader(false);
+        }
     }
 }

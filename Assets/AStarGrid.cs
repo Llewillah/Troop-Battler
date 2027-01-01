@@ -3,14 +3,14 @@ using UnityEngine;
 
 public class AStarGrid
 {
-    public static AStarGrid instance;
+    public static AStarGrid instance { get; private set; }
     GridNode[,] nodes;
-    List<GridNode> openList;
-    List<GridNode> closedList;
+    List<GridNode> openList = new List<GridNode>();
+    List<GridNode> closedList = new List<GridNode>();
 
     int horiMove = 10, diagMove = 14;
 
-    Vector2Int[] directions = new Vector2Int[]
+    Vector2Int[] directions =
     {
         Vector2Int.up,
         Vector2Int.down,
@@ -27,8 +27,6 @@ public class AStarGrid
     public AStarGrid(int xNodes, int yNodes, Vector2 worldPos, float cellSize)
     {
         nodes = new GridNode[xNodes, yNodes];
-        openList = new List<GridNode>();
-        closedList = new List<GridNode>();
         gridWorldPos = worldPos;
         this.cellSize = cellSize;
 
@@ -43,18 +41,18 @@ public class AStarGrid
         instance = this;
     }
 
-    public Vector2[] GetPath(Vector2 startPos, Vector2 targetPos) 
+    public Stack<Vector2> GetPath(Vector2 startPos, Vector2 targetPos) 
     { 
         WorldPosToGridPos(startPos, out int startX, out int startY);
         WorldPosToGridPos(targetPos, out int targetX, out int targetY);
 
         List<GridNode> path = FindPath(nodes[startX, startY], nodes[targetX, targetY]);
 
-        Vector2[] worldPath = new Vector2[path.Count];
+        Stack<Vector2> worldPath = new Stack<Vector2>();
 
-        for (int i = 0; i < path.Count; i++)
+        foreach (GridNode node in path)
         {
-            worldPath[i] = GridPosToWorldPos(path[i].x, path[i].y);
+            worldPath.Push(GridPosToWorldPos(node.x, node.y));
         }
 
         return worldPath;
@@ -143,7 +141,6 @@ public class AStarGrid
             path.Add(currentNode);
             currentNode = currentNode.parent;
         }
-        path.Reverse();
 
         return path;
     }
