@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class AStarGrid
 {
+    public static AStarGrid instance;
     GridNode[,] nodes;
     List<GridNode> openList;
     List<GridNode> closedList;
@@ -20,11 +21,16 @@ public class AStarGrid
         new Vector2Int(-1, -1), // Down-Left
         new Vector2Int(1, -1) // Down-Right
     };
-    public AStarGrid(int xNodes, int yNodes)
+
+    Vector2 gridWorldPos;
+    float cellSize;
+    public AStarGrid(int xNodes, int yNodes, Vector2 worldPos, float cellSize)
     {
         nodes = new GridNode[xNodes, yNodes];
         openList = new List<GridNode>();
         closedList = new List<GridNode>();
+        gridWorldPos = worldPos;
+        this.cellSize = cellSize;
 
         for(int i = 0; i < xNodes; i++)
         {
@@ -33,6 +39,37 @@ public class AStarGrid
                 nodes[i, j] = new GridNode(i, j);
             }
         }
+
+        instance = this;
+    }
+
+    public Vector2[] GetPath(Vector2 startPos, Vector2 targetPos) 
+    { 
+        WorldPosToGridPos(startPos, out int startX, out int startY);
+        WorldPosToGridPos(targetPos, out int targetX, out int targetY);
+
+        List<GridNode> path = FindPath(nodes[startX, startY], nodes[targetX, targetY]);
+
+        Vector2[] worldPath = new Vector2[path.Count];
+
+        for (int i = 0; i < path.Count; i++)
+        {
+            worldPath[i] = GridPosToWorldPos(path[i].x, path[i].y);
+        }
+
+        return worldPath;
+    }
+
+    void WorldPosToGridPos(Vector2 worldPos, out int x, out int y)
+    {
+        Vector2 localPos = worldPos - gridWorldPos;
+        x = Mathf.FloorToInt(localPos.x / cellSize);
+        y = Mathf.FloorToInt(localPos.y / cellSize);
+    }
+
+    Vector2 GridPosToWorldPos(int x, int y)
+    {
+        return new Vector2(x * cellSize, y * cellSize) + gridWorldPos;
     }
 
     List<GridNode> FindPath(GridNode startNode, GridNode targetNode) 
